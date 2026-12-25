@@ -1,433 +1,260 @@
-/* ==================================
-   AADARSH DIAGNOSTIC CENTER
-   COMPLETE JAVASCRIPT
-================================== */
+document.addEventListener("DOMContentLoaded", function () {
 
-// WEBSITE YEAR
+  // MOBILE MENU
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+      const isOpen = navLinks.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.innerHTML = isOpen ? "✕" : "☰";
+    });
 
-
-// MOBILE NAVIGATION
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", function() {
-
-  navLinks.classList.toggle("show");
-
-  const isOpen = navLinks.classList.contains("show");
-
-  menuToggle.setAttribute("aria-expanded", isOpen);
-  menuToggle.textContent = isOpen ? "✕" : "☰";
-
-});
-
-
-// CLOSE MOBILE MENU
-
-document.querySelectorAll("#navLinks a").forEach(function(link) {
-
-  link.addEventListener("click", function() {
-
-    navLinks.classList.remove("show");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-
-  });
-
-});
-
-
-// WHATSAPP ENQUIRY FORM
-
-const whatsappForm = document.getElementById("whatsappForm");
-
-whatsappForm.addEventListener("submit", function(event) {
-
-  event.preventDefault();
-
-  const name =
-    document.getElementById("customerName").value.trim();
-
-  const phone =
-    document.getElementById("customerPhone").value.trim();
-
-  const service =
-    document.getElementById("customerService").value;
-
-  const message =
-    document.getElementById("customerMessage").value.trim();
-
-
-  // Validate mobile number
-
-  if (!/^[6-9][0-9]{9}$/.test(phone)) {
-
-    alert("Please enter a valid 10 digit mobile number.");
-
-    return;
-
+    // Menu link click karne par menu close
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = "☰";
+      });
+    });
   }
 
 
-  if (!name || !service || !message) {
+  // WHATSAPP ENQUIRY FORM
+  const whatsappForm = document.getElementById("whatsappForm");
 
-    alert("Please fill all required fields.");
+  if (whatsappForm) {
+    whatsappForm.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-    return;
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const service = document.getElementById("customerService").value;
+      const message = document.getElementById("customerMessage").value.trim();
 
+      if (!name || !phone || !service || !message) {
+        alert("Please fill all the fields.");
+        return;
+      }
+
+      if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        alert("Please enter a valid 10 digit mobile number.");
+        return;
+      }
+
+      const whatsappMessage =
+        "Namaste Aadarsh Diagnostic Center!\n\n" +
+        "New Customer Enquiry\n\n" +
+        "Name: " + name + "\n" +
+        "Mobile: " + phone + "\n" +
+        "Service: " + service + "\n" +
+        "Message: " + message + "\n\n" +
+        "Website Enquiry";
+
+      const whatsappURL =
+        "https://wa.me/916377462378?text=" +
+        encodeURIComponent(whatsappMessage);
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
   }
 
 
-  const whatsappText =
+  // CHATBOT ELEMENTS
+  const chatToggle = document.getElementById("chatToggle");
+  const chatWindow = document.getElementById("chatWindow");
+  const closeChat = document.getElementById("closeChat");
+  const chatBody = document.getElementById("chatBody");
+  const chatInput = document.getElementById("chatInput");
+  const sendChat = document.getElementById("sendChat");
 
-`NAMASTE AADARSH DIAGNOSTIC CENTER!
-
-New Website Enquiry
-
-Customer Name: ${name}
-
-Mobile Number: ${phone}
-
-Service: ${service}
-
-Message: ${message}
-
-Please contact me regarding this enquiry.
-
-Thank you!`;
-
-
-  const whatsappURL =
-    "https://wa.me/916377462378?text=" +
-    encodeURIComponent(whatsappText);
-
-
-  window.open(whatsappURL, "_blank", "noopener");
-
-});
-
-
-// CHATBOT ELEMENTS
-
-const chatToggle = document.getElementById("chatToggle");
-
-const chatWindow = document.getElementById("chatWindow");
-
-const closeChat = document.getElementById("closeChat");
-
-const chatBody = document.getElementById("chatBody");
-
-const chatInput = document.getElementById("chatInput");
-
-const sendChat = document.getElementById("sendChat");
-
-
-// OPEN CHATBOT
-
-chatToggle.addEventListener("click", function() {
-
-  const isOpen = chatWindow.classList.toggle("active");
-
-  chatToggle.setAttribute("aria-expanded", isOpen);
-
-  if (isOpen) {
-    chatInput.focus();
+  function openChat() {
+    if (!chatWindow) return;
+    chatWindow.classList.add("active");
+    if (chatToggle) {
+      chatToggle.setAttribute("aria-expanded", "true");
+    }
   }
 
-});
+  function hideChat() {
+    if (!chatWindow) return;
+    chatWindow.classList.remove("active");
+    if (chatToggle) {
+      chatToggle.setAttribute("aria-expanded", "false");
+    }
+  }
 
+  if (chatToggle) {
+    chatToggle.addEventListener("click", function () {
+      if (chatWindow.classList.contains("active")) {
+        hideChat();
+      } else {
+        openChat();
+      }
+    });
+  }
 
-// CLOSE CHATBOT
-
-closeChat.addEventListener("click", function() {
-
-  chatWindow.classList.remove("active");
-
-  chatToggle.setAttribute("aria-expanded", "false");
-
-});
-
-
-// CHATBOT ANSWERS
-
-function getBotAnswer(question) {
-
-  const q = question.toLowerCase();
-
-
-  // TIMINGS
-
-  if (
-    q.includes("timing") ||
-    q.includes("time") ||
-    q.includes("open") ||
-    q.includes("hours")
-  ) {
-
-    return `Our Center is listed as OPEN 24/7.
-
-Morning: 8 AM - 2 PM
-Evening: 2 PM - 8 PM
-Night: 8 PM - 8 AM
-
-Please call before visiting to confirm availability.`;
-
+  if (closeChat) {
+    closeChat.addEventListener("click", hideChat);
   }
 
 
-  // HOME COLLECTION
+  // CHATBOT MESSAGES
+  function addMessage(message, sender) {
+    const messageDiv = document.createElement("div");
+    messageDiv.className =
+      sender === "user" ? "user-message" : "bot-message";
 
-  if (
-    q.includes("home") ||
-    q.includes("collection") ||
-    q.includes("sample")
-  ) {
-
-    return `Yes! Home sample collection enquiry is available.
-
-Please call 6377462378 to confirm your location and appointment.`;
-
+    messageDiv.textContent = message;
+    chatBody.appendChild(messageDiv);
+    chatBody.scrollTop = chatBody.scrollHeight;
   }
 
 
-  // PACKAGE
+  // CHATBOT ANSWERS
+  function getBotReply(question) {
+    const q = question.toLowerCase();
 
-  if (
-    q.includes("package") ||
-    q.includes("2399") ||
-    q.includes("price")
-  ) {
+    if (
+      q.includes("hello") ||
+      q.includes("hi") ||
+      q.includes("namaste") ||
+      q.includes("नमस्ते")
+    ) {
+      return "Namaste! 🙏 Aadarsh Diagnostic Center mein aapka swagat hai. Aapko kis service ki jankari chahiye?";
+    }
 
-    return `Our listed health check-up package is ₹2,399/-.
+    if (
+      q.includes("timing") ||
+      q.includes("time") ||
+      q.includes("open") ||
+      q.includes("hour")
+    ) {
+      return "Hamari center ki availability 24×7 hai. Shifts: Morning 8 AM–2 PM, Evening 2 PM–8 PM aur Night 8 PM–8 AM. Visit se pehle call kar lein.";
+    }
 
-Please contact us to confirm the complete list of included tests.`;
+    if (
+      q.includes("home") ||
+      q.includes("collection") ||
+      q.includes("sample")
+    ) {
+      return "Home Sample Collection ke liye appointment enquiry karein. WhatsApp par apna naam, address aur contact number bhejein: https://wa.me/916377462378";
+    }
 
+    if (
+      q.includes("package") ||
+      q.includes("2399") ||
+      q.includes("health check")
+    ) {
+      return "Hamare website par Health Check-up Package ₹2,399 mein listed hai. Ismein kaun se tests included hain, please center se confirm karein. Call: 6377462378";
+    }
+
+    if (
+      q.includes("report") ||
+      q.includes("whatsapp report")
+    ) {
+      return "WhatsApp Report Assistance ke liye hamare number 6377462378 par contact karein.";
+    }
+
+    if (
+      q.includes("location") ||
+      q.includes("address") ||
+      q.includes("where")
+    ) {
+      return "Aadarsh Diagnostic Center, A-255, Shastri Nagar, Jodhpur, Rajasthan. Google Maps: https://www.google.com/maps/search/?api=1&query=A-255+Shastri+Nagar+Jodhpur+Rajasthan";
+    }
+
+    if (
+      q.includes("contact") ||
+      q.includes("phone") ||
+      q.includes("number") ||
+      q.includes("call")
+    ) {
+      return "Contact: 6377462378. Owner: Arvind Bishnoi. Email: aadarshdiagnostic@gmail.com";
+    }
+
+    if (
+      q.includes("email") ||
+      q.includes("mail")
+    ) {
+      return "Hamari email ID hai: aadarshdiagnostic@gmail.com";
+    }
+
+    if (
+      q.includes("test") ||
+      q.includes("price") ||
+      q.includes("rate")
+    ) {
+      return "Available diagnostic tests aur prices ki jankari ke liye humein call karein: 6377462378.";
+    }
+
+    if (
+      q.includes("thank") ||
+      q.includes("thanks")
+    ) {
+      return "Aapka swagat hai! 😊 Aapki sehat hamari priority hai.";
+    }
+
+    return "Maaf kijiye, main aapka sawal samajh nahi paya. Kripya timing, home collection, package, reports, location ya contact ke baare mein poochhein. Aap humein WhatsApp par bhi contact kar sakte hain: 6377462378.";
   }
 
 
-  // REPORT
+  // SEND CHAT MESSAGE
+  function sendMessage() {
+    if (!chatInput || !chatBody) return;
 
-  if (
-    q.includes("report") ||
-    q.includes("whatsapp")
-  ) {
+    const message = chatInput.value.trim();
 
-    return `WhatsApp report assistance is available.
+    if (!message) return;
 
-For report-related queries, please contact our center at 6377462378.
+    openChat();
+    addMessage(message, "user");
+    chatInput.value = "";
 
-Please avoid sharing sensitive medical information in this chatbot.`;
+    setTimeout(function () {
+      const reply = getBotReply(message);
+      addMessage(reply, "bot");
+    }, 400);
+  }
 
+  if (sendChat) {
+    sendChat.addEventListener("click", sendMessage);
+  }
+
+  if (chatInput) {
+    chatInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        sendMessage();
+      }
+    });
   }
 
 
-  // LOCATION
+  // QUICK CHATBOT BUTTONS
+  if (chatBody) {
+    chatBody.querySelectorAll("[data-question]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const question = button.getAttribute("data-question");
+        const reply = getBotReply(question);
+        openChat();
+        addMessage(button.textContent.trim(), "user");
 
-  if (
-    q.includes("location") ||
-    q.includes("address") ||
-    q.includes("direction") ||
-    q.includes("where")
-  ) {
-
-    return `Our address:
-
-A-255, Shastri Nagar,
-Jodhpur, Rajasthan.
-
-Use the Get Directions button on our website for Google Maps.`;
-
+        setTimeout(function () {
+          addMessage(reply, "bot");
+        }, 300);
+      });
+    });
   }
 
 
-  // CONTACT
+  // AUTOMATIC COPYRIGHT YEAR
+  const year = document.getElementById("year");
 
-  if (
-    q.includes("contact") ||
-    q.includes("phone") ||
-    q.includes("call") ||
-    q.includes("number")
-  ) {
-
-    return `Contact Aadarsh Diagnostic Center:
-
-Phone: 6377462378
-Owner: Arvind Bishnoi
-
-We are available for enquiries 24/7.`;
-
+  if (year) {
+    year.textContent = new Date().getFullYear();
   }
-
-
-  // OWNER
-
-  if (
-    q.includes("owner") ||
-    q.includes("arvind")
-  ) {
-
-    return `The owner of Aadarsh Diagnostic Center is Arvind Bishnoi.
-
-Contact: 6377462378`;
-
-  }
-
-
-  // GREETING
-
-  if (
-    q.includes("hello") ||
-    q.includes("hi") ||
-    q.includes("namaste")
-  ) {
-
-    return `Namaste! 🙏
-
-Welcome to Aadarsh Diagnostic Center.
-
-How can I help you today?`;
-
-  }
-
-
-  // DEFAULT ANSWER
-
-  return `Thank you for contacting Aadarsh Diagnostic Center!
-
-For detailed information, please contact our team on WhatsApp.`;
-
-}
-
-
-// DISPLAY MESSAGE
-
-function addChatMessage(message, className) {
-
-  const messageElement = document.createElement("div");
-
-  messageElement.className = className;
-
-  // Safe text rendering
-
-  messageElement.textContent = message;
-
-  chatBody.appendChild(messageElement);
-
-  chatBody.scrollTop = chatBody.scrollHeight;
-
-}
-
-
-// WHATSAPP SUPPORT LINK
-
-function addWhatsAppSupport(question) {
-
-  const link = document.createElement("a");
-
-  link.className = "chat-whatsapp";
-
-  link.textContent = "Talk to us on WhatsApp ↗";
-
-  link.href =
-    "https://wa.me/916377462378?text=" +
-    encodeURIComponent(
-      "Namaste Aadarsh Diagnostic Center. My enquiry: " + question
-    );
-
-  link.target = "_blank";
-
-  link.rel = "noopener";
-
-  chatBody.appendChild(link);
-
-  chatBody.scrollTop = chatBody.scrollHeight;
-
-}
-
-
-// SEND CHAT MESSAGE
-
-function sendMessage() {
-
-  const question = chatInput.value.trim();
-
-  if (!question) return;
-
-  if (question.length > 300) {
-
-    alert("Please keep your message under 300 characters.");
-
-    return;
-
-  }
-
-  // Show customer message
-
-  addChatMessage(question, "user-message");
-
-  chatInput.value = "";
-
-
-  // Generate chatbot answer
-
-  setTimeout(function() {
-
-    const answer = getBotAnswer(question);
-
-    addChatMessage(answer, "bot-message");
-
-    addWhatsAppSupport(question);
-
-  }, 450);
-
-}
-
-
-// SEND BUTTON
-
-sendChat.addEventListener("click", sendMessage);
-
-
-// ENTER KEY
-
-chatInput.addEventListener("keydown", function(event) {
-
-  if (event.key === "Enter") {
-
-    event.preventDefault();
-
-    sendMessage();
-
-  }
-
-});
-
-
-// QUICK QUESTION BUTTONS
-
-document.querySelectorAll(".chat-options button")
-.forEach(function(button) {
-
-  button.addEventListener("click", function() {
-
-    const question = button.dataset.question;
-
-    const answer = getBotAnswer(question);
-
-    addChatMessage(button.textContent, "user-message");
-
-    setTimeout(function() {
-
-      addChatMessage(answer, "bot-message");
-
-      addWhatsAppSupport(question);
-
-    }, 350);
-
-  });
 
 });
