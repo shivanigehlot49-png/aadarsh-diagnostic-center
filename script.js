@@ -158,13 +158,15 @@ document.addEventListener("DOMContentLoaded", function () {
       return "WhatsApp Report Assistance ke liye hamare number 6377462378 par contact karein.";
     }
 
-    if (
-      q.includes("location") ||
-      q.includes("address") ||
-      q.includes("where")
-    ) {
-      return "Aadarsh Diagnostic Center, A-255, Shastri Nagar, Jodhpur, Rajasthan. Google Maps: https://www.google.com/maps/search/?api=1&query=A-255+Shastri+Nagar+Jodhpur+Rajasthan";
-    }
+   if (q.includes("location") || q.includes("address") || q.includes("kahan") || q.includes("पता")) {
+    return `📍 AADARSH DIAGNOSTIC CENTER
+
+A-Sector, A-255, Dr. A. R. Mehta House,
+Shastri Nagar, Jodhpur, Rajasthan.
+
+🗺️ Google Maps par location dekhein:
+<a href="https://www.google.com/maps/search/?api=1&query=A-Sector%20A-255%20Dr%20A%20R%20Mehta%20House%20Shastri%20Nagar%20Jodhpur%20Rajasthan" target="_blank">Get Directions</a>`;
+}
 
     if (
       q.includes("contact") ||
