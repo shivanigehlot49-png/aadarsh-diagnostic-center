@@ -7,15 +7,21 @@ document.addEventListener("DOMContentLoaded", function () {
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", function () {
       const isOpen = navLinks.classList.toggle("active");
+
       menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+
       menuToggle.innerHTML = isOpen ? "✕" : "☰";
     });
 
-    // Menu link click karne par menu close
     navLinks.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
         navLinks.classList.remove("active");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
         menuToggle.innerHTML = "☰";
       });
     });
@@ -70,21 +76,30 @@ document.addEventListener("DOMContentLoaded", function () {
   const chatInput = document.getElementById("chatInput");
   const sendChat = document.getElementById("sendChat");
 
+
+  // OPEN CHAT
   function openChat() {
     if (!chatWindow) return;
+
     chatWindow.classList.add("active");
+
     if (chatToggle) {
       chatToggle.setAttribute("aria-expanded", "true");
     }
   }
 
+
+  // CLOSE CHAT
   function hideChat() {
     if (!chatWindow) return;
+
     chatWindow.classList.remove("active");
+
     if (chatToggle) {
       chatToggle.setAttribute("aria-expanded", "false");
     }
   }
+
 
   if (chatToggle) {
     chatToggle.addEventListener("click", function () {
@@ -102,15 +117,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   // CHATBOT MESSAGES
-  function addMessage(message, sender) {
+  function addMessage(message, sender, isHTML) {
+    if (!chatBody) return;
+
     const messageDiv = document.createElement("div");
+
     messageDiv.className =
       sender === "user" ? "user-message" : "bot-message";
 
-    messageDiv.textContent = message;
+    if (isHTML) {
+      messageDiv.innerHTML = message;
+    } else {
+      messageDiv.textContent = message;
+    }
+
     chatBody.appendChild(messageDiv);
     chatBody.scrollTop = chatBody.scrollHeight;
   }
+
+
+  // UPDATED BUSINESS ADDRESS
+  const businessAddress =
+    "A-Sector, A-255,  Shastri Nagar, Jodhpur, Rajasthan - 342003.";
+
+  const mapsURL =
+    "https://maps.app.goo.gl/9BzMVuEbCuMZqWVw7";
 
 
   // CHATBOT ANSWERS
@@ -158,14 +189,22 @@ document.addEventListener("DOMContentLoaded", function () {
       return "WhatsApp Report Assistance ke liye hamare number 6377462378 par contact karein.";
     }
 
-   if (q.includes("location") || q.includes("address") || q.includes("kahan") || q.includes("पता")) {
-    return `📍 AADARSH DIAGNOSTIC CENTER
+    if (
+  q.includes("location") ||
+  q.includes("address") ||
+  q.includes("kahan") ||
+  q.includes("पता")
+) {
+  return `📍 Aadharsh Diagnostic Centre
 
-A-Sector, A-255, Dr. A. R. Mehta House,
-Shastri Nagar, Jodhpur, Rajasthan.
+A-255, Shastri Nagar,
+Jodhpur, Rajasthan.
 
-🗺️ Google Maps par location dekhein:
-<a href="https://www.google.com/maps/search/?api=1&query=A-Sector%20A-255%20Dr%20A%20R%20Mehta%20House%20Shastri%20Nagar%20Jodhpur%20Rajasthan" target="_blank">Get Directions</a>`;
+Google Maps Location:
+<a href="https://maps.app.goo.gl/e9tcJ8San7TUBpf58"
+target="_blank" rel="noopener noreferrer">
+Get Directions
+</a>`;
 }
 
     if (
@@ -217,9 +256,10 @@ Shastri Nagar, Jodhpur, Rajasthan.
 
     setTimeout(function () {
       const reply = getBotReply(message);
-      addMessage(reply, "bot");
+      addMessage(reply, "bot", true);
     }, 400);
   }
+
 
   if (sendChat) {
     sendChat.addEventListener("click", sendMessage);
@@ -241,11 +281,12 @@ Shastri Nagar, Jodhpur, Rajasthan.
       button.addEventListener("click", function () {
         const question = button.getAttribute("data-question");
         const reply = getBotReply(question);
+
         openChat();
         addMessage(button.textContent.trim(), "user");
 
         setTimeout(function () {
-          addMessage(reply, "bot");
+          addMessage(reply, "bot", true);
         }, 300);
       });
     });
